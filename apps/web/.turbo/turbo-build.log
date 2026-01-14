@@ -1,0 +1,82 @@
+$ next build
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of D:\projects\manshya\bun.lock as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * D:\projects\manshya\apps\web\bun.lock
+
+▲ Next.js 16.1.1 (Turbopack)
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Error: Can't resolve 'tailwindcss-animate' in 'D:\projects\manshya\apps\web\app'
+    [2m[at finishWithoutResolve (D:\projects\manshya\node_modules\.bun\enhanced-resolve@5.18.4\node_modules\enhanced-resolve\lib\Resolver.js:565:18)][0m
+    [2m[at D:\projects\manshya\node_modules\.bun\enhanced-resolve@5.18.4\node_modules\enhanced-resolve\lib\Resolver.js:657:14][0m
+    [2m[at D:\projects\manshya\node_modules\.bun\enhanced-resolve@5.18.4\node_modules\enhanced-resolve\lib\Resolver.js:718:5][0m
+    [2m[at eval (eval at create (D:\projects\manshya\node_modules\.bun\tapable@2.3.0\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:15:1)][0m
+    [2m[at D:\projects\manshya\node_modules\.bun\enhanced-resolve@5.18.4\node_modules\enhanced-resolve\lib\Resolver.js:718:5][0m
+    [2m[at eval (eval at create (D:\projects\manshya\node_modules\.bun\tapable@2.3.0\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:27:1)][0m
+    [2m[at D:\projects\manshya\node_modules\.bun\enhanced-resolve@5.18.4\node_modules\enhanced-resolve\lib\DescriptionFilePlugin.js:89:43][0m
+    [2m[at D:\projects\manshya\node_modules\.bun\enhanced-resolve@5.18.4\node_modules\enhanced-resolve\lib\Resolver.js:718:5][0m
+    [2m[at eval (eval at create (D:\projects\manshya\node_modules\.bun\tapable@2.3.0\node_modules\tapable\lib\HookCodeFactory.js:31:10), <anonymous>:15:1)][0m
+    [2m[at D:\projects\manshya\node_modules\.bun\enhanced-resolve@5.18.4\node_modules\enhanced-resolve\lib\Resolver.js:718:5][0m {
+  details: "resolve 'tailwindcss-animate' in 'D:\\projects\\manshya\\apps\\web\\app'\n" +
+    '  Parsed request is a module\n' +
+    '  using description file: D:\\projects\\manshya\\apps\\web\\package.json (relative path: ./app)\n' +
+    '    resolve as module\n' +
+    "      D:\\projects\\manshya\\apps\\web\\app\\node_modules doesn't exist or is not a directory\n" +
+    '      looking for modules in D:\\projects\\manshya\\apps\\web\\node_modules\n' +
+    '        single file module\n' +
+    '          using description file: D:\\projects\\manshya\\apps\\web\\package.json (relative path: ./node_modules/tailwindcss-animate)\n' +
+    '            no extension\n' +
+    "              D:\\projects\\manshya\\apps\\web\\node_modules\\tailwindcss-animate doesn't exist\n" +
+    '            .js\n' +
+    "              D:\\projects\\manshya\\apps\\web\\node_modules\\tailwindcss-animate.js doesn't exist\n" +
+    '            .json\n' +
+    "              D:\\projects\\manshya\\apps\\web\\node_modules\\tailwindcss-animate.json doesn't exist\n" +
+    '            .node\n' +
+    "              D:\\projects\\manshya\\apps\\web\\node_modules\\tailwindcss-animate.node doesn't exist\n" +
+    '            .ts\n' +
+    "              D:\\projects\\manshya\\apps\\web\\node_modules\\tailwindcss-animate.ts doesn't exist\n" +
+    "        D:\\projects\\manshya\\apps\\web\\node_modules\\tailwindcss-animate doesn't exist\n" +
+    "      D:\\projects\\manshya\\apps\\node_modules doesn't exist or is not a directory\n" +
+    '      looking for modules in D:\\projects\\manshya\\node_modules\n' +
+    '        single file module\n' +
+    '          using description file: D:\\projects\\manshya\\package.json (relative path: ./node_modules/tailwindcss-animate)\n' +
+    '            no extension\n' +
+    "              D:\\projects\\manshya\\node_modules\\tailwindcss-animate doesn't exist\n" +
+    '            .js\n' +
+    "              D:\\projects\\manshya\\node_modules\\tailwindcss-animate.js doesn't exist\n" +
+    '            .json\n' +
+    "              D:\\projects\\manshya\\node_modules\\tailwindcss-animate.json doesn't exist\n" +
+    '            .node\n' +
+    "              D:\\projects\\manshya\\node_modules\\tailwindcss-animate.node doesn't exist\n" +
+    '            .ts\n' +
+    "              D:\\projects\\manshya\\node_modules\\tailwindcss-animate.ts doesn't exist\n" +
+    "        D:\\projects\\manshya\\node_modules\\tailwindcss-animate doesn't exist\n" +
+    "      D:\\projects\\node_modules doesn't exist or is not a directory\n" +
+    "      D:\\node_modules doesn't exist or is not a directory"
+}
+
+> Build error occurred
+Error: Turbopack build failed with 1 errors:
+./apps/web/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: D:\projects\manshya\apps\web\app\globals.css:1:1: Can't resolve 'tailwindcss-animate' in 'D:\projects\manshya\apps\web\app'
+    at Input.error (node_modules/.bun/postcss@8.4.31/node_modules/postcss/lib/input.js:106:16) [D:\projects\manshya\apps\web\.next\build\chunks\node_modules__bun_3d76e91c._.js:4132:22]
+    at Root.error (node_modules/.bun/postcss@8.4.31/node_modules/postcss/lib/node.js:115:32) [D:\projects\manshya\apps\web\.next\build\chunks\node_modules__bun_3d76e91c._.js:895:38]
+    [at Object.Once (D:\projects\manshya\node_modules\.bun\@tailwindcss+postcss@4.1.18\node_modules\@tailwindcss\postcss\dist\index.js:10:6911)]
+    at async LazyResult.runAsync (node_modules/.bun/postcss@8.4.31/node_modules/postcss/lib/lazy-result.js:261:11) [D:\projects\manshya\apps\web\.next\build\chunks\node_modules__bun_3d76e91c._.js:6052:21]
+    at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34) [D:\projects\manshya\apps\web\.next\build\chunks\[root-of-the-server]__4a07fad2._.js:146:36]
+    at async run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:23) [D:\projects\manshya\apps\web\.next\build\chunks\[root-of-the-server]__623ed9a7._.js:443:31]
+
+Import trace:
+  Client Component Browser:
+    ./apps/web/app/globals.css [Client Component Browser]
+    ./apps/web/app/layout.tsx [Server Component]
+
+
+    at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34) [D:\projects\manshya\apps\web\.next\build\chunks\[root-of-the-server]__4a07fad2._.js:146:36])
+    at async run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:23) [D:\projects\manshya\apps\web\.next\build\chunks\[root-of-the-server]__623ed9a7._.js:443:31])
+error: script "build" exited with code 1

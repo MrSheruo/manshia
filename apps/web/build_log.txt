@@ -1,0 +1,45 @@
+$ next build
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of D:\projects\manshya\bun.lock as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * D:\projects\manshya\apps\web\bun.lock
+
+▲ Next.js 16.1.1 (Turbopack)
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Error: Cannot apply unknown utility class `border-border`
+    [2m[at onInvalidCandidate (D:\projects\manshya\node_modules\.bun\tailwindcss@4.1.18\node_modules\tailwindcss\dist\lib.js:21:1511)][0m
+    [2m[at Te (D:\projects\manshya\node_modules\.bun\tailwindcss@4.1.18\node_modules\tailwindcss\dist\lib.js:16:36652)][0m
+    [2m[at D:\projects\manshya\node_modules\.bun\tailwindcss@4.1.18\node_modules\tailwindcss\dist\lib.js:21:355][0m
+    [2m[at Rr (D:\projects\manshya\node_modules\.bun\tailwindcss@4.1.18\node_modules\tailwindcss\dist\lib.js:3:1718)][0m
+    [2m[at _ (D:\projects\manshya\node_modules\.bun\tailwindcss@4.1.18\node_modules\tailwindcss\dist\lib.js:3:1377)][0m
+    [2m[at $e (D:\projects\manshya\node_modules\.bun\tailwindcss@4.1.18\node_modules\tailwindcss\dist\lib.js:21:172)][0m
+    [2m[at un (D:\projects\manshya\node_modules\.bun\tailwindcss@4.1.18\node_modules\tailwindcss\dist\lib.js:38:294)][0m
+    [2m[at async cn (D:\projects\manshya\node_modules\.bun\tailwindcss@4.1.18\node_modules\tailwindcss\dist\lib.js:38:631)][0m
+    [2m[at async Xr (D:\projects\manshya\node_modules\.bun\@tailwindcss+node@4.1.18\node_modules\@tailwindcss\node\dist\index.js:10:3417)][0m
+    [2m[at async I (D:\projects\manshya\node_modules\.bun\@tailwindcss+postcss@4.1.18\node_modules\@tailwindcss\postcss\dist\index.js:10:3977)][0m
+
+> Build error occurred
+Error: Turbopack build failed with 1 errors:
+./apps/web/app/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: D:\projects\manshya\apps\web\app\globals.css:1:1: Cannot apply unknown utility class `border-border`
+    at Input.error (node_modules/.bun/postcss@8.4.31/node_modules/postcss/lib/input.js:106:16) [D:\projects\manshya\apps\web\.next\build\chunks\node_modules__bun_3d76e91c._.js:4132:22]
+    at Root.error (node_modules/.bun/postcss@8.4.31/node_modules/postcss/lib/node.js:115:32) [D:\projects\manshya\apps\web\.next\build\chunks\node_modules__bun_3d76e91c._.js:895:38]
+    [at Object.Once (D:\projects\manshya\node_modules\.bun\@tailwindcss+postcss@4.1.18\node_modules\@tailwindcss\postcss\dist\index.js:10:6911)]
+    at async LazyResult.runAsync (node_modules/.bun/postcss@8.4.31/node_modules/postcss/lib/lazy-result.js:261:11) [D:\projects\manshya\apps\web\.next\build\chunks\node_modules__bun_3d76e91c._.js:6052:21]
+    at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34) [D:\projects\manshya\apps\web\.next\build\chunks\[root-of-the-server]__4a07fad2._.js:146:36]
+    at async run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:23) [D:\projects\manshya\apps\web\.next\build\chunks\[root-of-the-server]__623ed9a7._.js:443:31]
+
+Import trace:
+  Client Component Browser:
+    ./apps/web/app/globals.css [Client Component Browser]
+    ./apps/web/app/layout.tsx [Server Component]
+
+
+    at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34) [D:\projects\manshya\apps\web\.next\build\chunks\[root-of-the-server]__4a07fad2._.js:146:36])
+    at async run (turbopack:///[turbopack-node]/ipc/evaluate.ts:92:23) [D:\projects\manshya\apps\web\.next\build\chunks\[root-of-the-server]__623ed9a7._.js:443:31])
+error: script "build" exited with code 1
