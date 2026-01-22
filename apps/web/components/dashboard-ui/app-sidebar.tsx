@@ -9,6 +9,15 @@ import {
 import { SessionInterface } from "@/lib/auth";
 import Link from "next/link";
 import { Button } from "../shadcn/button";
+import {
+  Activity,
+  ExternalLink,
+  LayoutDashboard,
+  MapPinned,
+  User,
+  Users,
+  Vote,
+} from "lucide-react";
 
 export function AppSidebar({ session }: { session: SessionInterface }) {
   return (
@@ -19,18 +28,62 @@ export function AppSidebar({ session }: { session: SessionInterface }) {
       <SidebarContent className="mt-16">
         <SidebarGroup>
           <SidebarGroupContent>
-            <Link href="/vote">
-              <Button variant="link" className="text-lg">
-                صفحة التصويت
-              </Button>
-            </Link>
+            <div className="flex flex-col gap-2">
+              <Link href="/dashboard">
+                <Button variant="ghost" className="w-full justify-start gap-2">
+                  <LayoutDashboard className="w-4 h-4" />
+                  لوحة التحكم
+                </Button>
+              </Link>
+              <Link href="/dashboard/profile">
+                <Button variant="ghost" className="w-full justify-start gap-2">
+                  <User className="w-4 h-4" />
+                  الملف الشخصي
+                </Button>
+              </Link>
+              <Link href="/dashboard/areas">
+                <Button variant="ghost" className="w-full justify-start gap-2">
+                  <MapPinned className="w-4 h-4" />
+                  المناطق
+                </Button>
+              </Link>
+              <Link href="/dashboard/users">
+                <Button variant="ghost" className="w-full justify-start gap-2">
+                  <Users className="w-4 h-4" />
+                  المستخدمين
+                </Button>
+              </Link>
+              <Link href="/dashboard/polls">
+                <Button variant="ghost" className="w-full justify-start gap-2">
+                  <Vote className="w-4 h-4" />
+                  الاستطلاعات
+                </Button>
+              </Link>
+              <Link href="/dashboard/audit-logs">
+                <Button variant="ghost" className="w-full justify-start gap-2">
+                  <Activity className="w-4 h-4" />
+                  سجل العمليات
+                </Button>
+              </Link>
+              <Link href="/vote">
+                <Button
+                  variant="secondary"
+                  className="w-full justify-start gap-2 mt-4"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  واجهة التصويت
+                </Button>
+              </Link>
+            </div>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <Button variant="destructive" className="w-full">
-          تسجيل الخروج
-        </Button>
+        <form action="/api/auth/logout" method="POST">
+          <Button variant="destructive" className="w-full">
+            تسجيل الخروج
+          </Button>
+        </form>
       </SidebarFooter>
     </Sidebar>
   );

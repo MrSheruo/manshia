@@ -15,6 +15,7 @@ import {
 import { Input } from "@/components/shadcn/input";
 import { Label } from "@/components/shadcn/label";
 import { toast } from "sonner";
+import { Plus } from "lucide-react";
 
 type ActionState =
   | { ok: true; message: string; id: string }
@@ -42,7 +43,10 @@ export function CreateAddressAreaDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button dir="rtl">إضافة منطقة</Button>
+        <Button>
+          <Plus className="w-5 h-5" />
+          إضافة منطقة
+        </Button>
       </DialogTrigger>
 
       <DialogContent dir="rtl" className="sm:max-w-130 text-right">

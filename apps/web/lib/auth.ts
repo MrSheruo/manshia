@@ -8,7 +8,7 @@ export interface SessionInterface {
   email: string | null;
   phone: string | null;
   role: string;
-  status: string;
+  // status: string; // Removed as it doesn't exist on users table
 }
 
 // Constants (inlined to avoid workspace package resolution issues with Next.js)
@@ -52,7 +52,7 @@ export async function getSession(): Promise<SessionInterface | null> {
   const tokenHash = hashToken(rawToken);
 
   const rows = await sql`
-    SELECT u.id, u.full_name_ar, u.email, u.phone, u.role, u.status
+    SELECT u.id, u.full_name_ar, u.email, u.phone, u.role
     FROM sessions s
     JOIN users u ON u.id = s.user_id
     WHERE s.token_hash = ${tokenHash}
@@ -71,7 +71,7 @@ export async function createSession(userId: string): Promise<string> {
   const token = generateToken();
   const tokenHash = hashToken(token);
   const expiresAt = new Date(
-    Date.now() + SESSION_DURATION_DAYS * 24 * 60 * 60 * 1000
+    Date.now() + SESSION_DURATION_DAYS * 24 * 60 * 60 * 1000,
   );
 
   await sql`

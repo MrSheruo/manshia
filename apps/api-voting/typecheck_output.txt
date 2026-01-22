@@ -1,0 +1,37 @@
+$ tsc --noEmit
+src/app.ts(32,21): error TS2339: Property 'message' does not exist on type 'Readonly<Error> | Readonly<NotFoundError> | Readonly<ParseError> | Readonly<InternalServerError> | Readonly<...> | Readonly<...> | Readonly<...>'.
+  Property 'message' does not exist on type 'Readonly<ElysiaCustomStatusResponse<number, number, number>>'.
+src/db/client.ts(13,3): error TS2353: Object literal may only specify known properties, and 'request_timeout' does not exist in type 'Options<{}>'.
+src/db/migrate.ts(76,15): error TS2349: This expression is not callable.
+  Type 'TransactionSql<{}>' has no call signatures.
+src/middleware/auth.ts(20,49): error TS2339: Property 'error' does not exist on type '{ body: unknown; query: Record<string, string>; params: Record<string, string>; headers: Record<string, string | undefined>; cookie: Record<string, Cookie<unknown>>; ... 7 more ...; status: <const Code extends number | keyof StatusMap, const T = Code extends 100 | ... 59 more ... | 511 ? { ...; }[Code] : Code>(code:...'.
+src/middleware/auth.ts(28,37): error TS2345: Argument of type '{}' is not assignable to parameter of type 'string'.
+src/middleware/auth.ts(61,27): error TS7031: Binding element 'user' implicitly has an 'any' type.
+src/middleware/auth.ts(61,33): error TS7031: Binding element 'error' implicitly has an 'any' type.
+src/middleware/ratelimit.ts(2,10): error TS2614: Module '"elysia"' has no exported member 'error'. Did you mean to use 'import error from "elysia"' instead?
+src/routes/votes.ts(15,35): error TS2339: Property 'error' does not exist on type '{ body: unknown; query: Record<string, string>; params: {}; headers: Record<string, string | undefined>; cookie: Record<string, Cookie<unknown>>; server: Server<unknown> | null; ... 7 more ...; readonly user: null; } | { ...; }'.
+src/routes/votes.ts(15,35): error TS2339: Property 'error' does not exist on type '{ body: unknown; query: Record<string, string>; params: {}; headers: Record<string, string | undefined>; cookie: Record<string, Cookie<unknown>>; server: Server<unknown> | null; ... 7 more ...; readonly user: null; }'.
+src/routes/votes.ts(15,35): error TS2339: Property 'error' does not exist on type '{ body: unknown; query: Record<string, string>; params: {}; headers: Record<string, string | undefined>; cookie: Record<string, Cookie<unknown>>; server: Server<unknown> | null; ... 7 more ...; readonly user: { ...; }; }'.
+src/routes/votes.ts(51,63): error TS2339: Property 'error' does not exist on type '{ body: unknown; query: Record<string, string>; params: { pollId: string; }; headers: Record<string, string | undefined>; cookie: Record<string, Cookie<unknown>>; ... 8 more ...; readonly user: null; } | { ...; }'.
+src/routes/votes.ts(51,63): error TS2339: Property 'error' does not exist on type '{ body: unknown; query: Record<string, string>; params: { pollId: string; }; headers: Record<string, string | undefined>; cookie: Record<string, Cookie<unknown>>; ... 8 more ...; readonly user: null; }'.
+src/services/vote.service.ts(3,10): error TS2614: Module '"elysia"' has no exported member 'error'. Did you mean to use 'import error from "elysia"' instead?
+src/services/vote.service.ts(18,29): error TS2349: This expression is not callable.
+  Type 'TransactionSql<{}>' has no call signatures.
+src/services/vote.service.ts(52,36): error TS2349: This expression is not callable.
+  Type 'TransactionSql<{}>' has no call signatures.
+src/services/vote.service.ts(55,58): error TS7006: Parameter 'o' implicitly has an 'any' type.
+src/services/vote.service.ts(97,37): error TS2349: This expression is not callable.
+  Type 'TransactionSql<{}>' has no call signatures.
+src/services/vote.service.ts(113,21): error TS2349: This expression is not callable.
+  Type 'TransactionSql<{}>' has no call signatures.
+src/services/vote.service.ts(119,21): error TS2349: This expression is not callable.
+  Type 'TransactionSql<{}>' has no call signatures.
+src/services/vote.service.ts(122,36): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/services/vote.service.ts(130,17): error TS2349: This expression is not callable.
+  Type 'TransactionSql<{}>' has no call signatures.
+src/services/vote.service.ts(134,33): error TS2349: This expression is not callable.
+  Type 'TransactionSql<{}>' has no call signatures.
+src/services/vote.service.ts(139,17): error TS2349: This expression is not callable.
+  Type 'TransactionSql<{}>' has no call signatures.
+src/services/vote.service.ts(145,19): error TS2349: This expression is not callable.
+  Type 'TransactionSql<{}>' has no call signatures.

@@ -1,32 +1,54 @@
 import {
   Card,
   CardContent,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/shadcn/card";
+import { type LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+interface StatsCardProps {
+  title: string;
+  value: string | number;
+  description?: string;
+  icon?: LucideIcon;
+  trend?: number; // percentage
+  className?: string;
+}
+
 export function StatsCard({
   title,
-  data,
-  footer,
-}: {
-  title: string;
-  data: string;
-  footer?: string;
-}) {
+  value,
+  description,
+  icon: Icon,
+  trend,
+  className,
+}: StatsCardProps) {
   return (
-    <Card className="py-2 gap-1">
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
+    <Card className={cn("overflow-hidden", className)}>
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <CardTitle className="text-sm font-medium">{title}</CardTitle>
+        {Icon && <Icon className="h-4 w-4 text-muted-foreground" />}
       </CardHeader>
       <CardContent>
-        <p className="text-2xl font-bold">{data}</p>
+        <div className="text-2xl font-bold">{value}</div>
+        {(description || trend !== undefined) && (
+          <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+            {trend !== undefined && (
+              <span
+                className={cn(
+                  "font-medium",
+                  trend > 0 ? "text-green-600" : "text-red-600"
+                )}
+              >
+                {trend > 0 ? "+" : ""}
+                {trend}%
+              </span>
+            )}
+            <span className="opacity-80">{description}</span>
+          </p>
+        )}
       </CardContent>
-      {footer && (
-        <CardFooter>
-          <p className="text-xs text-muted-foreground">{footer}</p>
-        </CardFooter>
-      )}
     </Card>
   );
 }

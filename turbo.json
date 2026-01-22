@@ -3,6 +3,8 @@
   "tasks": {
     "dev": { "cache": false, "persistent": true },
     "build": { "dependsOn": ["^build"], "outputs": ["dist/**", ".next/**"] },
+    "start": { "cache": false, "persistent": true },
     "typecheck": { "dependsOn": ["^typecheck"] }
   }
+
 }

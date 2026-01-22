@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       const users = await UserQueries.findUserByLoginIdentifier(
         identifier,
         null,
-        null
+        null,
       );
       user = users[0];
     } else if (identifier.length === 14 && /^\d+$/.test(identifier)) {
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
       const users = await UserQueries.findUserByLoginIdentifier(
         null,
         null,
-        hash
+        hash,
       );
       user = users[0];
     } else {
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
       const users = await UserQueries.findUserByLoginIdentifier(
         null,
         identifier,
-        null
+        null,
       );
       user = users[0];
     }
@@ -54,12 +54,8 @@ export async function POST(request: Request) {
     if (!user) {
       return NextResponse.json(
         { error: "بيانات الدخول غير صحيحة" },
-        { status: 401 }
+        { status: 401 },
       );
-    }
-
-    if (user.status !== "active") {
-      return NextResponse.json({ error: "الحساب غير مفعل" }, { status: 403 });
     }
 
     // Verify password using argon2
@@ -67,7 +63,7 @@ export async function POST(request: Request) {
     if (!match) {
       return NextResponse.json(
         { error: "بيانات الدخول غير صحيحة" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 

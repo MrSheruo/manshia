@@ -39,11 +39,14 @@ function deriveBirthDate(nationalId: string): Date | null {
     return null;
   }
 
-  const date = new Date(year, month - 1, day);
+  // Use UTC to avoid timezone issues
+  // Month is 0-indexed in Date.UTC as well
+  const date = new Date(Date.UTC(year, month - 1, day));
+
   if (
-    date.getFullYear() !== year ||
-    date.getMonth() !== month - 1 ||
-    date.getDate() !== day
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month - 1 ||
+    date.getUTCDate() !== day
   ) {
     return null;
   }
@@ -59,7 +62,7 @@ export async function POST(request: Request) {
     if (!result.success) {
       return NextResponse.json(
         { error: "بيانات غير صالحة", details: result.error.flatten() },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -77,7 +80,7 @@ export async function POST(request: Request) {
     if (!birthDate) {
       return NextResponse.json(
         { error: "الرقم القومي غير صالح (تاريخ الميلاد)" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -86,7 +89,7 @@ export async function POST(request: Request) {
     const existing = await UserQueries.findUserByIdentifier(
       email,
       phone,
-      nationalIdHash
+      nationalIdHash,
     );
 
     if (existing.length > 0) {
@@ -95,7 +98,7 @@ export async function POST(request: Request) {
           error:
             "المستخدم موجود بالفعل (الرقم القومي أو البريد الإلكتروني أو الهاتف)",
         },
-        { status: 409 }
+        { status: 409 },
       );
     }
 
@@ -108,7 +111,7 @@ export async function POST(request: Request) {
     console.log(
       await sql`
     SELECT EXISTS (SELECT 1 FROM users);
-    `
+    `,
     );
     console.log(exists);
 

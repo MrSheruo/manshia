@@ -7,7 +7,7 @@ const protectedRoutes = ["/dashboard", "/profile", "/settings"];
 // Routes that should redirect to home if already authenticated
 const authRoutes = ["/auth"];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const sessionToken = request.cookies.get("session_token")?.value;
 
