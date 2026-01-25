@@ -3,8 +3,9 @@ import { logger } from "./logger";
 import { sql } from "./db/client";
 
 const port = process.env.PORT || 3010;
+const hostname = process.env.HOST || "0.0.0.0";
 
-app.listen(port);
+app.listen({ port, hostname });
 
 logger.info(
   `🦊 Voting Service is running at ${app.server?.hostname}:${app.server?.port}`,

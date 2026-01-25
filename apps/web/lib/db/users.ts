@@ -1,11 +1,12 @@
 import { sql } from "../db";
+import type { UserRole } from "../roles";
 
 export interface User {
   id: string;
   full_name_ar: string;
   email: string | null;
   phone: string | null;
-  role: "admin" | "user";
+  role: UserRole;
   created_at: Date;
   address_area_id?: string;
   area_name?: string;
@@ -109,7 +110,7 @@ export async function createUser(data: {
   birth_date: string;
   email: string | null;
   phone: string | null;
-  role: "admin" | "user";
+  role: UserRole;
   password_hash: string;
   address_area_id?: string | null;
 }) {

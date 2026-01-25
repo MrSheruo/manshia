@@ -3,6 +3,7 @@ import { authPlugin } from "../middleware/auth";
 import { RateLimiter } from "../middleware/ratelimit";
 import { voteService } from "../services/vote.service";
 import { submitVoteSchema } from "@manshya/shared";
+import type { VoteServiceError } from "../types/vote.types";
 
 function unauthorized() {
   return {
@@ -16,6 +17,17 @@ function badRequest(message: string) {
     success: false,
     error: { code: "INVALID_INPUT", message },
   };
+}
+
+function isVoteServiceError(error: unknown): error is VoteServiceError {
+  if (!error || typeof error !== "object") return false;
+  const err = error as VoteServiceError;
+  return (
+    err.success === false &&
+    typeof err.status === "number" &&
+    typeof err.error?.code === "string" &&
+    typeof err.error?.message === "string"
+  );
 }
 
 async function enforceVoteRateLimits(userId: string, pollId: string) {
@@ -41,7 +53,15 @@ export const voteRoutes = new Elysia({ prefix: "/votes" })
 
     await enforceVoteRateLimits(user.id, input.pollId);
 
-    return voteService.submitVote(user.id, input);
+    try {
+      return await voteService.submitVote(user.id, input);
+    } catch (error) {
+      if (isVoteServiceError(error)) {
+        set.status = error.status;
+        return { success: false, error: error.error };
+      }
+      throw error;
+    }
   })
   .get("/:pollId/counts", async ({ params: { pollId } }) => {
     await RateLimiter.checkGlobalLimit();

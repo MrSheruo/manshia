@@ -7,6 +7,7 @@ import {
   SidebarHeader,
 } from "@/components/shadcn/sidebar";
 import { SessionInterface } from "@/lib/auth";
+import { isSuperAdminRole } from "@/lib/roles";
 import Link from "next/link";
 import { Button } from "../shadcn/button";
 import {
@@ -14,6 +15,7 @@ import {
   ExternalLink,
   LayoutDashboard,
   MapPinned,
+  ShieldAlert,
   User,
   Users,
   Vote,
@@ -23,7 +25,7 @@ export function AppSidebar({ session }: { session: SessionInterface }) {
   return (
     <Sidebar side="right">
       <SidebarHeader>
-        <p className="text-lg font-bold">مرحباََ {session.full_name_ar} 👋</p>
+        <p className="text-lg font-bold">مرحبا {session.full_name_ar} 👋</p>
       </SidebarHeader>
       <SidebarContent className="mt-16">
         <SidebarGroup>
@@ -65,6 +67,14 @@ export function AppSidebar({ session }: { session: SessionInterface }) {
                   سجل العمليات
                 </Button>
               </Link>
+              {isSuperAdminRole(session.role) && (
+                <Link href="/dashboard/reset">
+                  <Button variant="ghost" className="w-full justify-start gap-2">
+                    <ShieldAlert className="w-4 h-4" />
+                    إعادة ضبط قاعدة البيانات
+                  </Button>
+                </Link>
+              )}
               <Link href="/vote">
                 <Button
                   variant="secondary"

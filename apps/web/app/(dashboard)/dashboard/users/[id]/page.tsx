@@ -1,4 +1,5 @@
 import { getSession } from "@/lib/auth";
+import { isAdminRole } from "@/lib/roles";
 import { getUserById } from "@/lib/db/users";
 import { notFound, redirect } from "next/navigation";
 import {
@@ -19,7 +20,7 @@ export default async function UserDetailsPage({
   params: Promise<{ id: string }>;
 }) {
   const session = await getSession();
-  if (!session || session.role !== "admin") redirect("/");
+  if (!session || !isAdminRole(session.role)) redirect("/");
 
   const { id } = await params;
   const user = await getUserById(id);
@@ -41,15 +42,24 @@ export default async function UserDetailsPage({
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {/* User Info Card */}
         <Card>
           <CardHeader>
             <CardTitle className="text-lg flex items-center justify-between">
               <span>بيانات المستخدم</span>
               <Badge
-                variant={user.role === "admin" ? "destructive" : "secondary"}
+                variant={
+                  user.role === "super_admin"
+                    ? "default"
+                    : user.role === "admin"
+                    ? "destructive"
+                    : "secondary"
+                }
               >
-                {user.role === "admin" ? "مسؤول" : "مستخدم"}
+                {user.role === "super_admin"
+                  ? "مدير أعلى"
+                  : user.role === "admin"
+                  ? "مسؤول"
+                  : "مستخدم"}
               </Badge>
             </CardTitle>
           </CardHeader>
@@ -61,7 +71,9 @@ export default async function UserDetailsPage({
               <span className="text-muted-foreground">رقم الهاتف:</span>
               <span className="font-medium">{user.phone}</span>
 
-              <span className="text-muted-foreground">البريد الإلكتروني:</span>
+              <span className="text-muted-foreground">
+                البريد الإلكتروني:
+              </span>
               <span className="font-medium">{user.email || "-"}</span>
 
               <span className="text-muted-foreground">المنطقة:</span>
@@ -81,20 +93,21 @@ export default async function UserDetailsPage({
             </div>
 
             <div className="pt-4 border-t">
-              <h4 className="text-sm font-semibold mb-3">تعديل الصلاحيات</h4>
+              <h4 className="text-sm font-semibold mb-3">
+                تعديل الصلاحيات
+              </h4>
               <UpdateRoleButton userId={user.id} currentRole={user.role} />
             </div>
           </CardContent>
         </Card>
 
-        {/* User Stats Card (Placeholder logic for now) */}
         <Card>
           <CardHeader>
             <CardTitle className="text-lg">إحصائيات</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-center py-8 text-muted-foreground">
-              <p>سجل النشاط والتصويتات سيظهر هنا قريباً.</p>
+              <p>سجل النشاط والتصويتات سيظهر هنا قريبًا.</p>
             </div>
           </CardContent>
         </Card>

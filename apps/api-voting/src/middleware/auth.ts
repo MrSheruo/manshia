@@ -7,7 +7,7 @@ const SESSION_COOKIE_NAME = "session_token";
 export interface UserContext {
   id: string;
   full_name_ar: string;
-  role: "admin" | "user";
+  role: "super_admin" | "admin" | "user";
 }
 
 // Replicating logic from apps/web/lib/auth.ts

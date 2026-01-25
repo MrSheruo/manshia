@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { sql } from "./client";
 import pino from "pino";
 
@@ -37,7 +38,7 @@ async function ensureMigrationTable() {
 
 async function getAppliedMigrations() {
   const rows = await sql`SELECT name FROM migrations`;
-  return new Set(rows.map((r) => r.name));
+  return new Set(rows.map((r: any) => r.name));
 }
 
 async function runMigrations() {
@@ -46,7 +47,11 @@ async function runMigrations() {
     await ensureMigrationTable();
 
     const appliedMigrations = await getAppliedMigrations();
-    const migrationsDir = path.join(process.cwd(), "src", "migrations");
+    const migrationsDir = path.join(
+      path.dirname(fileURLToPath(import.meta.url)),
+      "..",
+      "migrations",
+    );
 
     // Check if directory exists
     try {

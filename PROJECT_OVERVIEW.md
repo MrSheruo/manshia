@@ -16,7 +16,7 @@ It focuses on the monorepo layout, core services, key data flows, and the main f
 
 ## Data model (Postgres)
 
-Schema lives at `apps/web/database_schema.sql`. Core tables:
+Schema lives at `apps/api-voting/src/db/schema.sql`. Core tables:
 
 - address_areas: lookup table for geographic areas; toggled active or inactive.
 - users: core user record; email and phone are optional and unique when present.
@@ -246,7 +246,7 @@ Web app
 - For voting logic and validation, start with `apps/api-voting/src/services/vote.service.ts`.
 - For auth and session behavior, start with `apps/web/lib/auth.ts` and the auth API routes.
 - For poll creation and admin tasks, start with `apps/web/lib/db/polls.ts` and the actions in `apps/web/actions`.
-- For data constraints, use `apps/web/database_schema.sql` as the source of truth.
+- For data constraints, use `apps/api-voting/src/db/schema.sql` as the source of truth.
 
 ---
 

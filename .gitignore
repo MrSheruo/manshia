@@ -9,7 +9,9 @@ dist
 # code coverage
 coverage
 *.lcov
-
+print-structure.ts
+PROJECT_OVERVIEW.md
+structure.txt
 # logs
 logs
 _.log

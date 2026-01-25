@@ -1,5 +1,6 @@
 import { getPollWithStats } from "@/lib/db/polls";
 import { getSession } from "@/lib/auth";
+import { isAdminRole } from "@/lib/roles";
 import { redirect, notFound } from "next/navigation";
 import {
   Card,
@@ -23,7 +24,7 @@ export default async function PollDetailsPage({
   params: Promise<{ id: string }>;
 }) {
   const session = await getSession();
-  if (!session || session.role !== "admin") redirect("/");
+  if (!session || !isAdminRole(session.role)) redirect("/");
 
   const { id } = await params;
   const poll = await getPollWithStats(id);

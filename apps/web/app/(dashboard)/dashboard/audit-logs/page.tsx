@@ -1,12 +1,13 @@
 import { getAuditLogs } from "@/lib/db/audit";
 import { getSession } from "@/lib/auth";
+import { isAdminRole } from "@/lib/roles";
 import { redirect } from "next/navigation";
 import { AuditLogsTable } from "@/components/dashboard-ui/tables/audit-logs-table";
 import { SidebarTrigger } from "@/components/shadcn/sidebar";
 
 export default async function AuditLogsPage() {
   const session = await getSession();
-  if (!session || session.role !== "admin") redirect("/");
+  if (!session || !isAdminRole(session.role)) redirect("/");
 
   const data = await getAuditLogs();
 

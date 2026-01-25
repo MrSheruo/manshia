@@ -108,15 +108,7 @@ export async function POST(request: Request) {
     const [{ exists }] = await sql`
     SELECT EXISTS (SELECT 1 FROM users);
     `;
-    console.log(
-      await sql`
-    SELECT EXISTS (SELECT 1 FROM users);
-    `,
-    );
-    console.log(exists);
-
     const isFirstUser = !exists;
-    console.log(isFirstUser);
 
     // Create user
     const [user] = await UserQueries.createUser({
@@ -126,7 +118,7 @@ export async function POST(request: Request) {
       birth_date: birthDate.toISOString().substring(0, 10),
       email: email || null,
       phone: phone || null,
-      role: isFirstUser ? "admin" : "user",
+      role: isFirstUser ? "super_admin" : "user",
       password_hash: passwordHash,
       address_area_id: address_area_id || null,
     });

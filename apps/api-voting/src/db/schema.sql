@@ -1,6 +1,6 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
-CREATE TYPE user_role AS ENUM ('admin', 'user');
+CREATE TYPE user_role AS ENUM ('super_admin', 'admin', 'user');
 CREATE TYPE user_status AS ENUM ('active', 'banned');
 
 CREATE TYPE poll_status AS ENUM ('open', 'closed');

@@ -3,6 +3,7 @@
 import { sql } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { getSession } from "@/lib/auth";
+import { isAdminRole } from "@/lib/roles";
 
 type ActionState =
   | { ok: true; message: string; id: string }
@@ -22,7 +23,7 @@ export async function createAddressAreaAction(
 ): Promise<ActionState> {
   const session = await getSession();
   if (!session) return { ok: false, message: "يجب تسجيل الدخول أولاً." };
-  if (session.role !== "admin")
+  if (!isAdminRole(session.role))
     return { ok: false, message: "غير مصرح لك بهذه العملية." };
 
   const name_ar = String(formData.get("name_ar") ?? "").trim();

@@ -74,7 +74,11 @@ export default async function ProfilePage() {
                     الصلاحية
                   </span>
                   <span className="font-medium">
-                    {user.role === "admin" ? "مدير نظام" : "مستخدم"}
+                    {user.role === "super_admin"
+                      ? "مدير أعلى"
+                      : user.role === "admin"
+                      ? "مدير نظام"
+                      : "مستخدم"}
                   </span>
                 </div>
               </div>
@@ -94,3 +98,4 @@ export default async function ProfilePage() {
     </div>
   );
 }
+

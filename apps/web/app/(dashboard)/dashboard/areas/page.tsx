@@ -1,5 +1,6 @@
 import { getAddressAreas } from "@/lib/db/address";
 import { getSession } from "@/lib/auth";
+import { isAdminRole } from "@/lib/roles";
 import { redirect } from "next/navigation";
 import { AreasTable } from "@/components/dashboard-ui/tables/areas-table";
 import { CreateAddressAreaDialog } from "@/components/dashboard-ui/add-area";
@@ -10,7 +11,7 @@ import { SidebarTrigger } from "@/components/shadcn/sidebar";
 
 export default async function AreasPage() {
   const session = await getSession();
-  if (!session || session.role !== "admin") redirect("/");
+  if (!session || !isAdminRole(session.role)) redirect("/");
 
   const data = await getAddressAreas();
 

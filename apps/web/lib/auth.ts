@@ -1,13 +1,14 @@
 import { cookies } from "next/headers";
 import { createHash, randomBytes } from "crypto";
 import { sql } from "./db";
+import type { UserRole } from "./roles";
 
 export interface SessionInterface {
   id: string;
   full_name_ar: string;
   email: string | null;
   phone: string | null;
-  role: string;
+  role: UserRole;
   // status: string; // Removed as it doesn't exist on users table
 }
 

@@ -17,7 +17,7 @@ import {
 
 interface UpdateRoleButtonProps {
   userId: string;
-  currentRole: "admin" | "user";
+  currentRole: "admin" | "user" | "super_admin";
 }
 
 export function UpdateRoleButton({
@@ -27,10 +27,16 @@ export function UpdateRoleButton({
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  const isSuperAdmin = currentRole === "super_admin";
   const targetRole = currentRole === "admin" ? "user" : "admin";
-  const label = currentRole === "admin" ? "خلع من المسؤولية" : "ترقية لمسؤول";
+  const label = isSuperAdmin
+    ? "مدير أعلى"
+    : currentRole === "admin"
+    ? "خلع من المسؤولية"
+    : "ترقية لمسؤول";
 
   async function onConfirm() {
+    if (isSuperAdmin) return;
     setLoading(true);
     const res = await updateUserRoleAction(userId, targetRole);
     setLoading(false);
@@ -46,7 +52,16 @@ export function UpdateRoleButton({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant={currentRole === "admin" ? "destructive" : "default"}>
+        <Button
+          variant={
+            isSuperAdmin
+              ? "secondary"
+              : currentRole === "admin"
+              ? "destructive"
+              : "default"
+          }
+          disabled={isSuperAdmin}
+        >
           {currentRole === "admin" ? (
             <ShieldAlert className="w-4 h-4 ml-2" />
           ) : (
@@ -80,3 +95,4 @@ export function UpdateRoleButton({
     </Dialog>
   );
 }
+

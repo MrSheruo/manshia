@@ -1,5 +1,6 @@
 import { getAllPolls } from "@/lib/db/polls";
 import { getSession } from "@/lib/auth";
+import { isAdminRole } from "@/lib/roles";
 import { redirect } from "next/navigation";
 import { PollsTable } from "@/components/dashboard-ui/tables/polls-table";
 import { CreatePollDialogSimple } from "@/components/dashboard-ui/add-poll";
@@ -7,7 +8,7 @@ import { SidebarTrigger } from "@/components/shadcn/sidebar";
 
 export default async function PollsPage() {
   const session = await getSession();
-  if (!session || session.role !== "admin") redirect("/");
+  if (!session || !isAdminRole(session.role)) redirect("/");
 
   const data = await getAllPolls();
 

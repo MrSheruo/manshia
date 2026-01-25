@@ -3,7 +3,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useTransition } from "react";
 import { updateProfileAction, ProfileState } from "@/actions/profile-action";
 import { Button } from "@/components/shadcn/button";
 import { Input } from "@/components/shadcn/input";
@@ -53,6 +53,7 @@ export function ProfileForm({ user, areas }: ProfileFormProps) {
     updateProfileAction,
     {} as ProfileState,
   );
+  const [, startTransition] = useTransition();
 
   const {
     register,
@@ -84,7 +85,9 @@ export function ProfileForm({ user, areas }: ProfileFormProps) {
     formData.append("address_area_id", data.address_area_id || "");
 
     // Trigger the server action
-    action(formData);
+    startTransition(() => {
+      action(formData);
+    });
   };
 
   return (

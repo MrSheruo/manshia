@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
+import { isAdminRole } from "@/lib/roles";
 import {
   getDashboardStats,
   getActiveAreasStats,
@@ -27,7 +28,7 @@ export const dynamic = "force-dynamic";
 export default async function DashboardPage() {
   const session = await getSession();
 
-  if (!session || session.role !== "admin") {
+  if (!session || !isAdminRole(session.role)) {
     redirect("/");
   }
 

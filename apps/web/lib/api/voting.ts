@@ -8,7 +8,19 @@ import type {
 } from "@manshya/shared";
 
 const VOTING_API_URL =
-  process.env.NEXT_PUBLIC_VOTING_API_URL || "http://localhost:3001";
+  process.env.NEXT_PUBLIC_VOTING_API_URL || "http://localhost:3010";
+
+async function parseJsonSafe<T>(response: Response): Promise<T | null> {
+  const contentType = response.headers.get("content-type") || "";
+  const text = await response.text();
+  if (!text) return null;
+  if (!contentType.includes("application/json")) return null;
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Submit a vote to the voting service
@@ -21,16 +33,22 @@ export async function submitVote(
     headers: {
       "Content-Type": "application/json",
     },
-    credentials: "include", // Send cookies for auth
+    credentials: "include",
     body: JSON.stringify(input),
   });
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new Error(error?.error?.message || "فشل في إرسال التصويت");
+    const error = (await parseJsonSafe<any>(response)) ?? {};
+    throw new Error(
+      error?.error?.message || "فشل في إرسال التصويت",
+    );
   }
 
-  return response.json();
+  const data = await parseJsonSafe<VoteResponse>(response);
+  if (!data) {
+    throw new Error("فشل في إرسال التصويت");
+  }
+  return data;
 }
 
 /**
@@ -47,7 +65,11 @@ export async function getVoteCounts(
     throw new Error("فشل في جلب نتائج التصويت");
   }
 
-  return response.json();
+  const data = await parseJsonSafe<VoteCountsResponse>(response);
+  if (!data) {
+    throw new Error("فشل في جلب نتائج التصويت");
+  }
+  return data;
 }
 
 /**
@@ -62,12 +84,12 @@ export async function getMyVote(pollId: string): Promise<UserVoteResponse> {
   );
 
   if (!response.ok) {
-    // If 401, user is not logged in - return null vote
     if (response.status === 401) {
       return { vote: null };
     }
     throw new Error("فشل في جلب تصويتك");
   }
 
-  return response.json();
+  const data = await parseJsonSafe<UserVoteResponse>(response);
+  return data ?? { vote: null };
 }

@@ -1,12 +1,13 @@
 import { getAllUsers } from "@/lib/db/users";
 import { getSession } from "@/lib/auth";
+import { isAdminRole } from "@/lib/roles";
 import { redirect } from "next/navigation";
 import { UsersTable } from "@/components/dashboard-ui/tables/users-table";
 import { SidebarTrigger } from "@/components/shadcn/sidebar";
 
 export default async function UsersPage() {
   const session = await getSession();
-  if (!session || session.role !== "admin") redirect("/");
+  if (!session || !isAdminRole(session.role)) redirect("/");
 
   const data = await getAllUsers();
 

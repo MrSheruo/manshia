@@ -9,6 +9,7 @@ import { Menu, X, User } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { navConfig, NavItem } from "@/config/nav";
 import { useUIStore } from "@/lib/store";
+import { isAdminRole } from "@/lib/roles";
 
 interface NavbarProps {
   user?: {
@@ -52,7 +53,7 @@ export function Navbar({ user }: NavbarProps) {
 
   const filteredNav = navConfig.filter((item) => {
     if (item.access === "public") return true;
-    if (item.access === "admin") return user?.role === "admin";
+    if (item.access === "admin") return isAdminRole(user?.role);
     if (item.access === "auth") return !!user;
     return false;
   });

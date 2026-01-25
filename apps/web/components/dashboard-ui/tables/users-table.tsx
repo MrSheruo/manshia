@@ -5,7 +5,13 @@ import { Badge } from "@/components/shadcn/badge";
 import { Card, CardContent } from "@/components/shadcn/card";
 import { format } from "date-fns";
 import { arEG } from "date-fns/locale";
-import { Shield, User as UserIcon, Settings, ChevronRight } from "lucide-react";
+import {
+  Shield,
+  ShieldAlert,
+  User as UserIcon,
+  Settings,
+  ChevronRight,
+} from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/shadcn/button";
 import { User } from "@/lib/db/users";
@@ -32,8 +38,20 @@ export function UsersTable({ data }: UsersTableProps) {
     {
       header: "الدور",
       cell: (item: User) => (
-        <Badge variant={item.role === "admin" ? "destructive" : "outline"}>
-          {item.role === "admin" ? "مسؤول" : "مستخدم"}
+        <Badge
+          variant={
+            item.role === "super_admin"
+              ? "default"
+              : item.role === "admin"
+              ? "destructive"
+              : "outline"
+          }
+        >
+          {item.role === "super_admin"
+            ? "مدير أعلى"
+            : item.role === "admin"
+            ? "مسؤول"
+            : "مستخدم"}
         </Badge>
       ),
     },
@@ -70,14 +88,26 @@ export function UsersTable({ data }: UsersTableProps) {
                 <p className="text-sm text-muted-foreground">{item.phone}</p>
               </div>
               <Badge
-                variant={item.role === "admin" ? "destructive" : "outline"}
+                variant={
+                  item.role === "super_admin"
+                    ? "default"
+                    : item.role === "admin"
+                    ? "destructive"
+                    : "outline"
+                }
               >
-                {item.role === "admin" ? (
+                {item.role === "super_admin" ? (
+                  <ShieldAlert className="w-3 h-3 ml-1" />
+                ) : item.role === "admin" ? (
                   <Shield className="w-3 h-3 ml-1" />
                 ) : (
                   <UserIcon className="w-3 h-3 ml-1" />
                 )}
-                {item.role === "admin" ? "مسؤول" : "مستخدم"}
+                {item.role === "super_admin"
+                  ? "مدير أعلى"
+                  : item.role === "admin"
+                  ? "مسؤول"
+                  : "مستخدم"}
               </Badge>
             </div>
             <div className="flex justify-between text-sm text-muted-foreground pt-2 border-t items-center">

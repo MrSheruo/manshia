@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { randomUUID } from "crypto";
 import { getSession } from "@/lib/auth";
+import { isAdminRole } from "@/lib/roles";
 import { withTx } from "@/lib/db/tx";
 import {
   mapPgErrorToArabic,
@@ -43,7 +44,7 @@ export async function createPollAction(
 ): Promise<CreatePollState> {
   const session = await getSession();
   if (!session) return { ok: false, formError: "يجب تسجيل الدخول أولاً." };
-  if (session.role !== "admin")
+  if (!isAdminRole(session.role))
     return { ok: false, formError: "غير مصرح لك بهذه العملية." };
 
   const debugId = randomUUID();
